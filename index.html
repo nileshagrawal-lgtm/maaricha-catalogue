@@ -38,7 +38,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{
 .line button:hover img{filter:contrast(1.25)}
 .mm{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50%;white-space:nowrap;font-size:13px;font-weight:600}
 .cap{padding:12px 0 24px;font-size:14px}
-@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.top nav a:not(:last-child){display:none}.top img{height:38px}}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.top nav a:not(:last-child){display:none}.top img{height:30px}.top nav{font-size:14.5px}}
 </style>
 <header class="hero"><div class="w">
  <div class="top"><a href="https://www.maaricha.com" aria-label="Maaricha website"><img src="img/logo.png" alt="Maaricha, glass bottles packaging solutions"></a>
@@ -55,7 +55,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{
 .tools select{height:48px;border:1.5px solid var(--ink);border-radius:3px;padding:0 10px;background:#fff;max-width:200px}
 .tools .b{height:48px;background:var(--sun);border-color:var(--ink);white-space:nowrap}.tools .b:hover{background:#ffe063}
 .cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-10px}
-.cats a{flex:none;padding:10px;min-height:44px;text-decoration:none;font-weight:500;border-bottom:3px solid transparent;color:var(--soft)}
+.cats a{flex:none;padding:10px 9px;min-height:44px;text-decoration:none;font-weight:500;border-bottom:3px solid transparent;color:var(--soft)}
 .cats a:hover{color:var(--ink)}.cats a[aria-current]{color:var(--ink);border-color:var(--ink);font-weight:700}
 @media(max-width:640px){.tools{flex-wrap:wrap}.tools input{flex:1 0 100%}.tools select,.tools .b{flex:1;max-width:none;padding-inline:10px}}
 </style>
@@ -73,7 +73,7 @@ main{padding-block:12px 40px;min-height:60vh}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .it{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;background:#fff}
 .it .o{border:0;background:none;text-align:left;padding:0;display:block;width:100%;flex:1}
-.ph{display:block;aspect-ratio:480/540;background:#fff no-repeat;background-size:300% 400%}.it .o:hover .ph:not(.dk){background-color:var(--pink);background-blend-mode:multiply}
+.ph{display:block;aspect-ratio:480/540;background:#fff no-repeat;background-size:300% 400%}.it .o:hover .ph:not(.dk){filter:contrast(1.08)}
 .no{display:grid;place-items:center;color:var(--soft);background:var(--blush);background-image:none!important;font-size:15px}
 .tx{display:block;padding:12px 14px 4px}.tx b{display:block;font-size:17px;line-height:1.3}.tx span{color:var(--soft);font-size:14.5px}
 .ad{border:0;background:none;text-align:left;padding:0 14px;min-height:44px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}.ad:hover{background:var(--sun)}
@@ -82,6 +82,11 @@ main{padding-block:12px 40px;min-height:60vh}
 .pl button{border:0;background:none;padding:0;text-align:left;font-weight:600;font-size:17px}.pl img{display:block;width:100%;aspect-ratio:760/537;object-fit:cover;margin-bottom:8px;border:1px solid var(--line)}.pl button:hover{text-decoration:underline}
 .none{padding:60px 0;max-width:52ch}.none b{display:block;font-size:20px;margin-bottom:6px}
 .more{margin-top:16px}
+.ph{object-fit:cover;height:auto;width:100%}.it .o{position:relative}.nw{position:absolute;top:10px;left:10px;z-index:1;background:var(--sun);font-style:normal;font-weight:600;font-size:14px;padding:3px 10px}
+.tx .mq{display:block;font-size:13.5px;color:var(--ink);margin-top:4px}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:20px 28px}.sl article{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding-top:18px}.sl button{align-self:start;border:0;padding:0;background:none}.sl b{font-size:18px}.sl dl{margin:8px 0;font-size:14.5px}.sl dl div{padding:4px 0;border:0}.sl a{font-size:14px;overflow-wrap:anywhere}.ls .hero .lead,.ls .hero .shelf,.ls .hero .cap,.ls .fin{display:none}
+@media(max-width:520px){.sl article{grid-template-columns:110px minmax(0,1fr)}}
+@media print{.bar,.act,.top nav,footer{display:none!important}}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tx{padding-inline:10px}.ad{padding-inline:10px}}
 </style>
 <main class="w" id="main" aria-live="polite"></main>
@@ -110,20 +115,19 @@ dl{margin:20px 0 24px}dl div{display:grid;grid-template-columns:minmax(0,1fr) mi
 .x{position:sticky;top:0;float:right;z-index:3;width:48px;height:48px;border:0;background:var(--sun);font-size:26px;line-height:1;margin-bottom:-48px}
 .draw{grid-column:1/-1;border-top:1px solid var(--line);padding:22px}.draw .ph{aspect-ratio:700/760;background-size:300% 200%;max-width:700px;margin:auto}
 .nav{display:flex;justify-content:space-between;grid-column:1/-1;border-top:1px solid var(--line)}.nav button{border:0;background:none;min-height:52px;padding:0 20px;font-weight:600}.nav button:hover{background:var(--blush)}
-#gd{width:100vw;height:100dvh;background:#fff}.gt{display:flex;gap:8px;align-items:center;padding:8px 12px;height:64px}.gt b{flex:1;font-size:18px}.gv{height:calc(100dvh - 64px);overflow:auto;background:#eef0f2}.gv img{display:block;width:100%;height:100%;object-fit:contain}.gv.z img{width:2400px;max-width:none;height:auto}
 #ed{width:min(480px,100vw);height:100dvh;margin:0 0 0 auto;overflow:auto}#ed .det{padding-bottom:40px}
 #li{list-style:none;padding:0;margin:20px 0}#li li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}#li .ph{width:52px}#li b{display:block;line-height:1.25}#li span{font-size:14px;color:var(--soft)}#li button{border:0;background:none;min-height:44px;text-decoration:underline;font-size:15px}
 #ed label{display:block;font-weight:600;margin-bottom:6px}#ed textarea{width:100%;min-height:110px;border:1.5px solid var(--ink);border-radius:3px;padding:10px;margin-bottom:16px}#msg{margin-top:12px;min-height:24px}
 @media(max-width:700px){.in{grid-template-columns:minmax(0,1fr)}.pic .ph:not(.wide){width:72%;margin:auto}.pic .dk:not(.wide){width:100%}}
 </style>
 <dialog id="pd" aria-label="Product details"></dialog>
-<dialog id="gd" aria-label="Catalogue page"></dialog>
-<dialog id="ed" aria-label="Enquiry list"><button class="x" data-x aria-label="Close">×</button><div class="det"><div class="dt">Enquiry list</div><p id="ep"></p><ul id="li"></ul><div id="ef"><label for="note">Quantities, finish and delivery port</label><textarea id="note" placeholder="For example: MRA 031, 5,000 pcs, frosted, Hamburg"></textarea><div class="act"><a class="b f" id="mail">Email this list</a><button class="b" id="copy" type="button">Copy list</button><a class="b" id="gm" target="_blank" rel="noopener">Open in Gmail</a></div><p id="msg" role="status"></p></div></div></dialog>
+<dialog id="ed" aria-label="Enquiry list"><button class="x" data-x aria-label="Close">×</button><div class="det"><div class="dt">Enquiry list</div><p id="ep"></p><ul id="li"></ul><div id="ef"><label for="note">Quantities, finish and delivery port</label><textarea id="note" placeholder="For example: MRA 031, 5,000 pcs, frosted, Hamburg"></textarea><div class="act"><a class="b f" id="mail">Email this list</a><button class="b" id="copy" type="button">Copy with pictures</button><a class="b" id="gm" target="_blank" rel="noopener">Open in Gmail</a></div><p id="msg" role="status"></p></div></div></dialog>
 
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script>
 {
-const {P,G,D,H}=window.CAT, $=s=>document.querySelector(s), by=Object.fromEntries(P.map(p=>[p.id,p]));
+const BASE='https://catalogue.maaricha.com/', MOQ='5,000 to 20,000 units, subject to availability';
+const {P,D,H}=window.CAT, $=s=>document.querySelector(s), by=Object.fromEntries(P.map(p=>[p.id,p]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), pad=n=>String(n).padStart(2,'0');
 const C=[
  ['candle','Candle jars','Pressware and press and blow jars in clear glass. Every jar can take a coating, print or foil.'],
@@ -131,68 +135,70 @@ const C=[
  ['cosmetic','Cosmetic packaging','Perfume bottles, cosmetic jars and nail polish bottles with neck finish and overflow capacity.'],
  ['spirit','750 ml spirit bottles','Nordic, Jersey, Arizona and Tennessee.'],
  ['stock','Wine and spirit bottles','Stock moulds from 375 ml to 1750 ml, sourced from China. Open a bottle for its technical drawing.'],
- ['tableware','China glassware','Wine, beer, shot and whisky glasses, decanters, jars, cups, jugs and candlesticks. Open a page and zoom in to read the sizes.'],
- ['perfume','Perfume with caps','Finished designs with matching caps, 35 ml to 100 ml, sourced from China.']];
+ ['tableware','China glassware','Wine, crystal, beer, shot and whisky glasses, decanter sets, storage jars, double-wall cups, mugs, jugs, saucepans and candle holders. Every piece is listed with its code and sizes.'],
+ ['perfume','Exotic perfumes with caps','The exotic series: finished designs with matching caps, 35 ml to 100 ml, sourced from China.']];
 let cat='',list=[];
-try{list=JSON.parse(localStorage.maarichaList||'[]').filter(i=>by[i]||/^page-/.test(i));$('#note').value=localStorage.maarichaNote||''}catch{}
+try{list=JSON.parse(localStorage.maarichaList||'[]').filter(i=>by[i]);$('#note').value=localStorage.maarichaNote||''}catch{}
 const save=()=>{try{localStorage.maarichaList=JSON.stringify(list);localStorage.maarichaNote=$('#note').value}catch{}};
 const spr=(k,i,c,r)=>{const n=c*r,j=i%n;return `background-image:url(img/${k}${pad(i/n|0)}.webp);background-position:${j%c*100/(c-1)}% ${(j/c|0)*100/(r-1)}%`};
-const pic=(p,lazy)=>p.x?`<span class="ph${p.f?' dk':''}" role="img" aria-label="${esc(p.n)}" ${lazy?'data-s':'style'}="${spr('p',p.i,3,4)}"></span>`:'<span class="ph no">Photo on request</span>';
-const line=p=>{const v=k=>p.sp.find(s=>s[0].startsWith(k))?.[1];return [v('Capacity')||v('Nominal'),v('Weight'),p.h&&p.h+' mm high'].filter(Boolean).join(', ')};
-const card=p=>`<article class="it"><button class="o" data-p="${p.id}">${pic(p,1)}<span class="tx"><b>${esc(p.n)}</b><span>${esc(line(p))}</span></span></button><button class="ad" data-a="${p.id}" aria-pressed="${list.includes(p.id)}" aria-label="Add ${esc(p.n)} to enquiry list">${list.includes(p.id)?'On your list':'Add to list'}</button></article>`;
-const plate=g=>`<button data-g="${g.p}"><img loading="lazy" src="img/t${g.p}.webp" alt="">${g.t}</button>`;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.cssText=e.target.dataset.s;io.unobserve(e.target)}}),{rootMargin:'600px'});
-const count=c=>c==='tableware'?G.length:P.filter(p=>p.c===c).length;
+const src=p=>`img/i/${p.id}.jpg`;
+const pic=(p,lazy)=>p.x!==0?`<img class="ph${p.f?' dk':''}" src="${src(p)}" alt="${esc(p.n)}" width="600" height="675" ${lazy?'loading="lazy" decoding="async"':''}>`:'<span class="ph no">Photo on request</span>';
+const line=p=>{const v=k=>p.sp.find(s=>s[0].startsWith(k))?.[1];return [v('Capacity')||v('Nominal'),v('Weight'),p.h?p.h+' mm high':p.c==='tableware'&&v('Height')&&v('Height')+' high'].filter(Boolean).join(', ')};
+const card=p=>`<article class="it"><button class="o" data-p="${p.id}">${p.new?'<i class="nw">New</i>':''}${pic(p,1)}<span class="tx"><b>${esc(p.n)}</b><span>${esc(line(p))}</span>${p.m?`<span class="mq">MOQ ${MOQ}</span>`:''}</span></button><button class="ad" data-a="${p.id}" aria-pressed="${list.includes(p.id)}" aria-label="Add ${esc(p.n)} to enquiry list">${list.includes(p.id)?'On your list':'Add to list'}</button></article>`;
 $('#cats').innerHTML=`<a href="#all">All</a>`+C.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join('');
 $('#fg').innerHTML=D.map(d=>`<figure><img loading="lazy" src="img/f${d[0]}.webp" alt=""><figcaption>${d[1]}</figcaption></figure>`).join('');
 $('#line').innerHTML=H.map(h=>`<button data-p="${h.id}" aria-label="${esc(by[h.id].n)}, ${h.h} mm high" title="${esc(by[h.id].n)}" style="height:${(h.h/LINE()).toFixed(3)}cqw;width:${(h.h*h.r/LINE()).toFixed(3)}cqw"><span class="mm">${Math.round(h.h)}</span><img src="img/h-${h.id}.webp" alt=""></button>`).join('');
 function LINE(){return 11.2}
 function draw(){
+ if(shared&&!cat&&!$('#q').value.trim()&&!$('#cap').value){document.body.classList.add('ls');$('#main').innerHTML=shareView();return}
+ document.body.classList.remove('ls');
  const q=$('#q').value.trim().toLowerCase(),cap=$('#cap').value,tok=q.replace(/(\d)\s*(ml|oz)\b/g,'$1$2').split(/\s+/).filter(Boolean),[lo,hi]=cap.split('-').map(Number);
  const hit=p=>{const t=[p.n,p.s,p.id,...p.sp.map(s=>s[1])].join(' ').toLowerCase().replace(/(\d)\s+(ml|oz)\b/g,'$1$2'),z=t.replace(/[\s-]/g,'')+' '+p.n.toLowerCase().replace(/[\s-]/g,'').replace(/^([a-z]+)0+/,'$1');return tok.every(k=>/^\d+(ml|oz)$/.test(k)?(' '+t).includes(' '+k):t.includes(k)||z.includes(k.replace(/-/g,'')))&&(!cap||p.ml>=lo&&p.ml<=hi)};
  const on=q||cap;let out='',tot=0;
  for(const [k,t,d] of C){ if(cat&&cat!==k)continue;
-  if(k==='tableware'){const g=cap?[]:G.filter(g=>tok.every(w=>g.t.toLowerCase().includes(w)||w.length>2&&g.k.toLowerCase().includes(w)));if(!g.length)continue;tot+=g.length;
-   const show=cat||on?g:g.slice(0,6);out+=head(k,t,d,g.length,on,show.length<g.length)+`<div class="pl">${show.map(plate).join('')}</div>`+more(k,t,show.length<g.length,g.length)+'</section>';continue}
   const m=P.filter(p=>p.c===k&&hit(p));if(!m.length)continue;tot+=m.length;
   const full=cat||on;out+=head(k,t,d,m.length,on);
   if(full){const s=[...new Set(m.map(p=>p.s))];out+=s.map(x=>{const a=m.filter(p=>p.s===x);return (s.length>1?`<h3 class="sub">${x}, ${a.length}</h3>`:'')+`<div class="grid">${a.map(card).join('')}</div>`}).join('')}
   else out+=`<div class="grid">${pick(m,k).map(card).join('')}</div>`+more(k,t,m.length>12,m.length);
   out+='</section>'}
  $('#main').innerHTML=out||`<div class="none"><b>Nothing matches that search</b><p>Try the code without its prefix, a shorter name, or another capacity. You can also email sales@maaricha.com with the size you need.</p><button class="b" id="clr" style="margin-top:16px">Clear search</button></div>`;
- document.querySelectorAll('[data-s]').forEach(e=>io.observe(e));
  document.querySelectorAll('#cats a').forEach(a=>a.hash.slice(1)===(cat||'all')?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 }
+let shared=(new URLSearchParams(location.search).get('list')||'').split(',').filter(i=>by[i]);if(!shared.length)shared=null;
+const shareView=()=>`<section class="sec"><div class="sh"><div><h2>Enquiry list, ${shared.length} ${shared.length>1?'pieces':'piece'}</h2><p>Select a picture to open its full details.</p></div><div class="act"><button class="b" id="addall">Add these to my list</button><button class="b" id="browse">Browse the full catalogue</button></div></div><div class="sl">${shared.map((i,k)=>{const p=by[i];return `<article><button data-p="${i}">${pic(p,1)}</button><div><b>${k+1}. ${esc(p.n)}</b><p>${esc(p.s)}</p><dl>${[...p.sp,...(p.m?[['MOQ',MOQ]]:[])].map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('')}</dl><a href="#${i}">${BASE.slice(8)}#${i}</a></div></article>`}).join('')}</div></section>`;
 function pick(m,k){const s=[...new Set(m.map(p=>p.s))],n=Math.ceil(12/s.length);return s.flatMap(x=>m.filter(p=>p.s===x&&p.x).slice(0,n)).slice(0,12)}
 const head=(k,t,d,n,on)=>`<section class="sec"><div class="sh"><div><h2>${t}</h2><p>${on?n+(n===1?' match':' matches'):d}</p></div></div>`;
-const more=(k,t,y,n)=>y?`<a class="b more" href="#${k}">See all ${n} ${k==='tableware'?'pages':'in '+t.toLowerCase()}</a>`:'';
+const more=(k,t,y,n)=>y?`<a class="b more" href="#${k}">See all ${n} in ${k==='tableware'?'China glassware':t.toLowerCase()}</a>`:'';
 let seq=[];
 function openP(id,push=1){const p=by[id];if(!p)return;const d=$('#pd');if(!d.open)seq=[...document.querySelectorAll('#main [data-p]')].map(b=>b.dataset.p);
  if(!seq.includes(id))seq=P.filter(x=>x.c===p.c).map(x=>x.id);
- d.innerHTML=`<button class="x" data-x aria-label="Close">×</button><div class="in"><div class="pic">${p.w!=null?`<span class="ph dk wide" role="img" aria-label="${esc(p.n)}" style="${spr('w',p.w,2,3)}"></span>`:pic(p)}</div><div class="det"><div class="dt">${esc(p.n)}</div><p>${esc(p.d||p.s)}</p><dl>${p.sp.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('')}</dl><div class="act"><button class="b f" data-a="${id}" data-big>${list.includes(id)?'Remove from list':'Add to list'}</button><a class="b" href="mailto:sales@maaricha.com?subject=${encodeURIComponent('Enquiry: '+p.n)}&body=${encodeURIComponent('Hello Maaricha,\n\nPlease quote for '+p.n+' ('+p.s+').\n\nQuantity:\nFinish:\nDelivery to:\n\nThank you.')}">Email about this</a><button class="b" data-l="${id}">Copy link</button></div><p style="margin-top:14px">Or write to sales@maaricha.com</p></div>${p.dr!=null?`<div class="draw"><h3>Technical drawing</h3><span class="ph" role="img" aria-label="Technical drawing of ${esc(p.n)}" style="${spr('d',p.dr,3,2)}"></span></div>`:''}<div class="nav"><button data-n="-1">Previous</button><button data-n="1">Next</button></div></div>`;
+ d.innerHTML=`<button class="x" data-x aria-label="Close">×</button><div class="in"><div class="pic">${p.w!=null?`<span class="ph dk wide" role="img" aria-label="${esc(p.n)}" style="${spr('w',p.w,2,3)}"></span>`:pic(p)}</div><div class="det"><div class="dt">${esc(p.n)}</div><p>${esc(p.d||p.s)}</p><dl>${[...p.sp,...(p.m?[['MOQ',MOQ]]:[])].map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('')}</dl><div class="act"><button class="b f" data-a="${id}" data-big>${list.includes(id)?'Remove from list':'Add to list'}</button><a class="b" href="mailto:sales@maaricha.com?subject=${encodeURIComponent('Enquiry: '+p.n)}&body=${encodeURIComponent('Hello Maaricha,\n\nPlease quote for '+p.n+' ('+p.s+').\n'+BASE+'#'+p.id+'\n\nQuantity:\nFinish:\nDelivery to:\n\nThank you.')}">Email about this</a><button class="b" data-l="${id}">Copy link</button></div><p style="margin-top:14px">Or write to sales@maaricha.com</p></div>${p.dr!=null?`<div class="draw"><h3>Technical drawing</h3><span class="ph" role="img" aria-label="Technical drawing of ${esc(p.n)}" style="${spr('d',p.dr,3,2)}"></span></div>`:''}<div class="nav"><button data-n="-1">Previous</button><button data-n="1">Next</button></div></div>`;
  d.dataset.id=id;if(!d.open)d.showModal();d.scrollTop=0;if(push)history.replaceState(null,'','#'+id)}
-function openG(n){const g=G.find(g=>g.p==n);if(!g)return;const d=$('#gd'),id='page-'+n;d.innerHTML=`<div class="gt"><b>${g.t}</b><button class="b" data-z>Zoom in</button><button class="b" data-a="${id}" data-big>${list.includes(id)?'Remove from list':'Add to list'}</button><button class="b f" data-x>Close</button></div><div class="gv"><img src="img/g${n}.webp" alt="${g.t}, sizes and codes"></div>`;if(!d.open)d.showModal();history.replaceState(null,'','#'+id)}
-const nm=i=>{const g=/^page-(\d+)/.exec(i);if(g){const x=G.find(a=>a.p==g[1]);return[x.t+' (catalogue page '+x.p+')','China glassware']}const p=by[i];return[p.n,p.s+(line(p)?', '+line(p):'')]};
-const body=()=>'Hello Maaricha,\n\nPlease quote for:\n'+list.map((i,k)=>`${k+1}. ${nm(i).join(' - ')}`).join('\n')+($('#note').value.trim()?'\n\nDetails: '+$('#note').value.trim():'')+'\n\nThank you.';
+const nm=i=>{const p=by[i];return[p.n,p.s+(line(p)?', '+line(p):'')]};
+const share=()=>BASE+'?list='+list.join(',');
+const body=()=>{const make=full=>'Hello Maaricha,\n\nPlease quote for these '+list.length+' item'+(list.length>1?'s':'')+'. See them all with pictures:\n'+share()+'\n\n'+list.map((i,k)=>`${k+1}. ${nm(i).join(' - ')}`+(full?`\n${BASE}#${i}`:'')).join('\n')+($('#note').value.trim()?'\n\nDetails: '+$('#note').value.trim():'')+'\n\nThank you.';
+ const t=make(1);return encodeURIComponent(t).length>6000?make(0):t};
+const rich=()=>`<p>Hello Maaricha,</p><p>Please quote for these pieces:</p><table cellpadding="8" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${list.map((i,k)=>{const p=by[i];return `<tr style="border-top:1px solid #ddd"><td>${k+1}</td><td>${p.x===0?'':`<a href="${BASE}#${i}"><img src="${BASE}${src(p)}" width="120" height="135" alt="${esc(p.n)}"></a>`}</td><td><a href="${BASE}#${i}"><b>${esc(p.n)}</b></a><br>${esc(nm(i)[1])}${p.m?'<br>MOQ '+MOQ:''}</td></tr>`}).join('')}</table>${$('#note').value.trim()?`<p>Details: ${esc($('#note').value.trim())}</p>`:''}<p>Full list with pictures: <a href="${share()}">${share()}</a></p>`;
 function links(){const t=encodeURIComponent(body());const u=encodeURIComponent('Glass enquiry from the online catalogue');$('#mail').href='mailto:sales@maaricha.com?subject='+u+'&body='+t;$('#gm').href='https://mail.google.com/mail/?view=cm&fs=1&to=sales@maaricha.com&su='+u+'&body='+t}
-function enq(){$('#n').textContent=list.length;$('#ef').hidden=!list.length;$('#ep').textContent=list.length?'Email the list to sales@maaricha.com, or copy it into any message.':'Your list is empty. Choose “Add to list” on any piece and it will appear here.';
- $('#li').innerHTML=list.map(i=>`<li>${by[i]?pic(by[i]):`<img class="ph" style="object-fit:cover" src="img/t${i.slice(5)}.webp" alt="">`}<div><b>${esc(nm(i)[0])}</b><span>${esc(nm(i)[1])}</span></div><button data-a="${i}">Remove</button></li>`).join('');links();save()}
-function route(){const h=location.hash.slice(1);if(by[h])return openP(h,0);const g=/^page-(\d+)$/.exec(h);if(g)return openG(g[1]);
+function enq(){$('#n').textContent=list.length;$('#ef').hidden=!list.length;$('#ep').textContent=list.length?'Email the list to sales@maaricha.com. Every piece goes with its link, and one link opens the whole list with pictures.':'Your list is empty. Choose “Add to list” on any piece and it will appear here.';
+ $('#li').innerHTML=list.map(i=>`<li>${pic(by[i])}<div><b>${esc(nm(i)[0])}</b><span>${esc(nm(i)[1])}</span></div><button data-a="${i}">Remove</button></li>`).join('');links();save()}
+function route(){const h=location.hash.slice(1);if(by[h])return openP(h,0);if(/^page-/.test(h))location.hash='tableware';
  if(h===''||h==='all'||C.some(c=>c[0]===h)){cat=C.some(c=>c[0]===h)?h:'';if(h)$('#q').value='',$('#cap').value='';draw();if(h)$('.bar').scrollIntoView()}}
 const copy=(t,ok)=>navigator.clipboard.writeText(t).then(()=>ok(true),()=>ok(false));
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(e.target.matches('#pd,#ed'))return e.target.close();if(!t)return;const s=t.dataset;
- if(s.p)openP(s.p);else if(s.g)openG(s.g);else if('x'in s)t.closest('dialog').close();
+ if(s.p)openP(s.p);else if('x'in s)t.closest('dialog').close();
  else if(s.a){list=list.includes(s.a)?list.filter(i=>i!==s.a):[...list,s.a];const on=list.includes(s.a);enq();document.querySelectorAll(`.it [data-a="${s.a}"]`).forEach(b=>{b.setAttribute('aria-pressed',on);b.textContent=on?'On your list':'Add to list'});if('big'in s)t.textContent=on?'Remove from list':'Add to list'}
  else if(s.n){const i=seq.indexOf($('#pd').dataset.id);openP(seq[(i+ +s.n+seq.length)%seq.length])}
- else if('z'in s){t.textContent=$('.gv').classList.toggle('z')?'Fit page':'Zoom in'}
- else if(s.l)copy(location.href.split('#')[0]+'#'+s.l,ok=>t.textContent=ok?'Link copied':'Copy the address bar');
+ else if(s.l)copy(BASE+'#'+s.l,ok=>t.textContent=ok?'Link copied':'Copy the address bar');
  else if(t.id==='open'){enq();$('#msg').textContent='';$('#ed').showModal()}
- else if(t.id==='copy')copy(body(),ok=>$('#msg').textContent=ok?'List copied.':'Copying is blocked in this browser. Use “Email this list”.');
+ else if(t.id==='copy'){const say=x=>$('#msg').textContent=x;try{navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([rich()],{type:'text/html'}),'text/plain':new Blob([body()],{type:'text/plain'})})]).then(()=>say('Copied with pictures. Paste it into an email to sales@maaricha.com.'),()=>copy(body(),ok=>say(ok?'List copied with links.':'Copying is blocked in this browser. Use “Email this list”.')))}catch{copy(body(),ok=>say(ok?'List copied with links.':'Copying is blocked in this browser. Use “Email this list”.'))}}
+ else if(t.id==='addall'){list=[...new Set([...list,...shared])];enq();$('#ed').showModal()}
+ else if(t.id==='browse'){shared=null;history.replaceState(null,'',location.pathname+'#all');draw();$('.bar').scrollIntoView()}
  else if(t.id==='clr'){$('#q').value='';$('#cap').value='';draw()}});
-['#pd','#gd'].forEach(i=>$(i).addEventListener('close',()=>history.replaceState(null,'','#'+(cat||'all'))));
+['#pd'].forEach(i=>$(i).addEventListener('close',()=>history.replaceState(null,'','#'+(cat||'all'))));
 $('#pd').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('[data-n="1"]').click();if(e.key==='ArrowLeft')$('[data-n="-1"]').click()});
 let tm;$('#q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{if($('#q').value.trim())cat='';draw();if(scrollY>$('#main').offsetTop)$('.bar').scrollIntoView()},140)});$('#cap').addEventListener('change',draw);$('#note').addEventListener('input',()=>{links();save()});
-addEventListener('hashchange',route);draw();enq();route();
+addEventListener('hashchange',()=>{if(C.some(c=>c[0]===location.hash.slice(1))||location.hash==='#all')shared=null;route()});draw();enq();route();
 if(!/claude/.test(location.hostname+document.referrer))fetch($('#pdf').href,{method:'HEAD'}).then(r=>{if(r.ok&&/pdf/.test(r.headers.get('content-type')||''))$('#pdf').hidden=false}).catch(()=>{});
 }
 </script></body></html>
