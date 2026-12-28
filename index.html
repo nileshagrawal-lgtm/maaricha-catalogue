@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Maaricha glass catalogue</title>
-<meta name="claude:search" content="Glass packaging product catalogue for Maaricha. Browse and search candle jars, tumblers, perfume, cosmetic, wine and spirit bottles by code, name or capacity, open full specifications, and build an enquiry list to email for a quote. Pink and navy, with a line-up of bottles drawn to scale.">
+<meta name="claude:search" content="Glass packaging product catalogue for Maaricha. Browse and search candle jars, tumblers, perfume, cosmetic, wine and spirit bottles by code, name or capacity, open full specifications, and build an enquiry list to email for a quote. Pink and navy, with a wall of product photographs by range.">
 <meta name="description" content="Candle jars, tumblers, cosmetic and perfume bottles, wine and spirit bottles from Maaricha. Search by code or capacity and send an enquiry.">
 <meta property="og:title" content="Maaricha glass catalogue"><meta property="og:description" content="Candle jars, glassware, perfume, cosmetic, wine and spirit bottles with full specifications.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,28 +25,28 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{
 </style></head><body>
 
 <style>
-.hero{background:var(--pink);overflow:hidden}
+.hero{background:#fff;overflow:hidden}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
 .top img{height:46px;display:block}.top nav{display:flex;gap:22px;font-weight:500}.top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline}
-.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-block:clamp(20px,3.5vw,44px) 26px}
-.lead h1{font-size:clamp(34px,5vw,60px)}.lead p{max-width:46ch;font-size:17px}
-.shelf{overflow-x:auto;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}
-.row{container-type:inline-size;min-width:900px}
-.line{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--ink);height:32cqw}
-.line button{border:0;background:none;padding:0;position:relative;display:block;flex:none}
-.line img{display:block;width:100%;height:100%;mix-blend-mode:multiply}
-.line button:hover img{filter:contrast(1.25)}
-.mm{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50%;white-space:nowrap;font-size:13px;font-weight:600}
-.cap{padding:12px 0 24px;font-size:14px}
-@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.top nav a:not(:last-child){display:none}.top img{height:30px}.top nav{font-size:14.5px}}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#fff}
+.say{background:var(--pink);padding:clamp(18px,2.4vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.say h1{font-size:clamp(25px,2.55vw,40px)}.say p{font-size:clamp(15px,1.2vw,17px);max-width:34ch}
+.tile{position:relative;display:block;aspect-ratio:1/.98;overflow:hidden;color:#fff;text-decoration:none;background:#241a12}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transition:transform .5s ease}
+.tile:last-child img{object-position:50% 40%}
+.tile:hover img{transform:scale(1.045)}
+.tile span{position:absolute;inset:auto 0 0;padding:64px 18px 16px;background:linear-gradient(transparent,rgb(8 20 32/.82));font-weight:500;font-size:15px;line-height:1.35}
+.tile b{display:block;font-weight:600;font-size:clamp(17px,1.5vw,21px);line-height:1.2}
+.tile:focus-visible{outline-offset:-5px;outline-color:var(--sun)}
+@media(max-width:900px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.say{grid-column:1/-1;padding-block:26px}.say h1{font-size:clamp(29px,6.4vw,44px)}.tile:last-child{grid-column:1/-1;aspect-ratio:1/.92}.tile span{padding:48px 12px 12px;font-size:14px}}
+@media(max-width:760px){.top nav a:not(:last-child){display:none}.top img{height:30px}.top nav{font-size:14.5px}}
 </style>
 <header class="hero"><div class="w">
  <div class="top"><a href="https://www.maaricha.com" aria-label="Maaricha website"><img src="img/logo.png" alt="Maaricha, glass bottles packaging solutions"></a>
  <nav><a href="#finishes">Finishes</a><a href="#contact">Contact</a><a href="mailto:sales@maaricha.com">sales@maaricha.com</a></nav></div>
- <div class="lead"><h1>Glass moulds for candles, spirits, perfume and the table</h1><p>Search by code, name or capacity, open any piece for its full specification, then send us your list for a quote.</p></div>
- <div class="shelf" tabindex="0" aria-label="Twelve pieces drawn to one scale"><div class="row"><div class="line" id="line"></div></div></div>
- <p class="cap">Twelve pieces from the catalogue, drawn to one scale. Heights in millimetres.</p>
-</div></header>
+</div>
+ <div class="wall" id="wall"><div class="say"><h1>Glass for candles, spirits, perfume and the table</h1><p>Choose a range, open any piece for its full specification, then send us your list for a quote.</p></div></div>
+</header>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
@@ -72,7 +72,7 @@ main{padding-block:12px 40px;min-height:60vh}
 .sub{padding:26px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .it{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;background:#fff}
-.it .o{border:0;background:none;text-align:left;padding:0;display:block;width:100%;flex:1}
+.it .o{border:0;background:none;text-align:left;padding:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;flex:1}
 .ph{display:block;aspect-ratio:480/540;background:#fff no-repeat;background-size:300% 400%}.it .o:hover .ph:not(.dk){filter:contrast(1.08)}
 .no{display:grid;place-items:center;color:var(--soft);background:var(--blush);background-image:none!important;font-size:15px}
 .tx{display:block;padding:12px 14px 4px}.tx b{display:block;font-size:17px;line-height:1.3}.tx span{color:var(--soft);font-size:14.5px}
@@ -84,7 +84,10 @@ main{padding-block:12px 40px;min-height:60vh}
 .more{margin-top:16px}
 .ph{object-fit:cover;height:auto;width:100%}.it .o{position:relative}.nw{position:absolute;top:10px;left:10px;z-index:1;background:var(--sun);font-style:normal;font-weight:600;font-size:14px;padding:3px 10px}
 .tx .mq{display:block;font-size:13.5px;color:var(--ink);margin-top:4px}
-.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:20px 28px}.sl article{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding-top:18px}.sl button{align-self:start;border:0;padding:0;background:none}.sl b{font-size:18px}.sl dl{margin:8px 0;font-size:14.5px}.sl dl div{padding:4px 0;border:0}.sl a{font-size:14px;overflow-wrap:anywhere}.ls .hero .lead,.ls .hero .shelf,.ls .hero .cap,.ls .fin{display:none}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:20px 28px}.sl article{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding-top:18px}.sl button{align-self:start;border:0;padding:0;background:none}.sl b{font-size:18px}.sl dl{margin:8px 0;font-size:14.5px}.sl dl div{padding:4px 0;border:0}.sl a{font-size:14px;overflow-wrap:anywhere}.ls .wall,.ls .fin{display:none}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}.four .it{border:0}.four .tx,.four .ad{padding-inline:0}.four .ad{align-self:start}.four .ad[aria-pressed=true]{padding-inline:10px}.four .ph{overflow:hidden}
+.sh .more{margin:0}.sec{padding-top:56px}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
 @media(max-width:520px){.sl article{grid-template-columns:110px minmax(0,1fr)}}
 @media print{.bar,.act,.top nav,footer{display:none!important}}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tx{padding-inline:10px}.ad{padding-inline:10px}}
@@ -123,15 +126,15 @@ dl{margin:20px 0 24px}dl div{display:grid;grid-template-columns:minmax(0,1fr) mi
 <dialog id="pd" aria-label="Product details"></dialog>
 <dialog id="ed" aria-label="Enquiry list"><button class="x" data-x aria-label="Close">×</button><div class="det"><div class="dt">Enquiry list</div><p id="ep"></p><ul id="li"></ul><div id="ef"><label for="note">Quantities, finish and delivery port</label><textarea id="note" placeholder="For example: MRA 031, 5,000 pcs, frosted, Hamburg"></textarea><div class="act"><a class="b f" id="mail">Email this list</a><button class="b" id="copy" type="button">Copy with pictures</button><a class="b" id="gm" target="_blank" rel="noopener">Open in Gmail</a></div><p id="msg" role="status"></p></div></div></dialog>
 
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 {
 const BASE='https://catalogue.maaricha.com/', MOQ='5,000 to 20,000 units, subject to availability';
-const {P,D,H}=window.CAT, $=s=>document.querySelector(s), by=Object.fromEntries(P.map(p=>[p.id,p]));
+const {P,D}=window.CAT, $=s=>document.querySelector(s), by=Object.fromEntries(P.map(p=>[p.id,p]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), pad=n=>String(n).padStart(2,'0');
 const C=[
  ['candle','Candle jars','Pressware and press and blow jars in clear glass. Every jar can take a coating, print or foil.'],
- ['glassware','Tumblers and glassware','6, 8 and 12 oz tumblers, whisky glasses and wine glasses, by pattern name.'],
+ ['glassware','Semi-premium tumblers','6, 8 and 12 oz tumblers, whisky glasses and wine glasses, by pattern name.'],
  ['cosmetic','Cosmetic packaging','Perfume bottles, cosmetic jars and nail polish bottles with neck finish and overflow capacity.'],
  ['spirit','750 ml spirit bottles','Nordic, Jersey, Arizona and Tennessee.'],
  ['stock','Wine and spirit bottles','Stock moulds from 375 ml to 1750 ml, sourced from China. Open a bottle for its technical drawing.'],
@@ -141,14 +144,14 @@ let cat='',list=[];
 try{list=JSON.parse(localStorage.maarichaList||'[]').filter(i=>by[i]);$('#note').value=localStorage.maarichaNote||''}catch{}
 const save=()=>{try{localStorage.maarichaList=JSON.stringify(list);localStorage.maarichaNote=$('#note').value}catch{}};
 const spr=(k,i,c,r)=>{const n=c*r,j=i%n;return `background-image:url(img/${k}${pad(i/n|0)}.webp);background-position:${j%c*100/(c-1)}% ${(j/c|0)*100/(r-1)}%`};
-const src=p=>`img/i/${p.id}.jpg`;
-const pic=(p,lazy)=>p.x!==0?`<img class="ph${p.f?' dk':''}" src="${src(p)}" alt="${esc(p.n)}" width="600" height="675" ${lazy?'loading="lazy" decoding="async"':''}>`:'<span class="ph no">Photo on request</span>';
+const STD=new Set("perfume-bottles-100-ml-dd cg-1379 cg-1499 cg-1824 cg-2006-2 cg-3001 cg-3001-with-2001 cg-3006 cg-3006-with-2006 cg-3301 cg-3301-with-2003 cg-41906 cg-41907 cg-41908 cg-41909 cg-41910 cg-602-2 cg-799 cg-875 cg-ak47 cg-ak47-with-bullet-glass cg-coffee-set-1 cg-coffee-set-10 cg-coffee-set-2 cg-coffee-set-3 cg-coffee-set-4 cg-coffee-set-5 cg-coffee-set-6 cg-coffee-set-7 cg-coffee-set-8 cg-coffee-set-9 cg-d033 cg-gift-box-style-1 cg-gift-box-style-2 cg-gift-box-style-3 cg-gift-box-style-4 cg-globe-decanter cg-globe-with-glass cg-high-heel-decanter-350-ml cg-high-heel-decanter-750-ml cg-r-1 cg-r-2 cg-r-5 cg-r-6 cg-r-7 cg-r-8 cg-round-cans cg-s25 cg-s25-with-s33 cg-straight-sailboat-decanter-set cg-t603 cg-xj-10 cg-xj-4 cg-xj-8 cg-xj-9 cg-xl-d22 cg-xl-d23 cg-xl-d24 cg-xl-d26 cg-xl-d28 cg-xl-d30 cg-xl-d35 cg-xl-d36 cg-xl-d7 cg-z22914 mra-021 mra-065 mra-067 mra-073 mra-074 mra-079 mra-080".split(' ')),hd=p=>p.x!==0&&p.c!=='perfume'&&!STD.has(p.id),src=p=>`img/i/${p.id}.jpg`+(hd(p)?'?v=3':'');
+const pic=(p,lazy)=>p.x!==0?`<img class="ph${p.f||hd(p)?' dk':''}" src="${!lazy&&hd(p)?src(p).replace('.jpg','.webp'):src(p)}" alt="${esc(p.n)}" width="600" height="675" ${lazy?'loading="lazy" decoding="async"':''}>`:'<span class="ph no">Photo on request</span>';
 const line=p=>{const v=k=>p.sp.find(s=>s[0].startsWith(k))?.[1];return [v('Capacity')||v('Nominal'),v('Weight'),p.h?p.h+' mm high':p.c==='tableware'&&v('Height')&&v('Height')+' high'].filter(Boolean).join(', ')};
 const card=p=>`<article class="it"><button class="o" data-p="${p.id}">${p.new?'<i class="nw">New</i>':''}${pic(p,1)}<span class="tx"><b>${esc(p.n)}</b><span>${esc(line(p))}</span>${p.m?`<span class="mq">MOQ ${MOQ}</span>`:''}</span></button><button class="ad" data-a="${p.id}" aria-pressed="${list.includes(p.id)}" aria-label="Add ${esc(p.n)} to enquiry list">${list.includes(p.id)?'On your list':'Add to list'}</button></article>`;
 $('#cats').innerHTML=`<a href="#all">All</a>`+C.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join('');
 $('#fg').innerHTML=D.map(d=>`<figure><img loading="lazy" src="img/f${d[0]}.webp" alt=""><figcaption>${d[1]}</figcaption></figure>`).join('');
-$('#line').innerHTML=H.map(h=>`<button data-p="${h.id}" aria-label="${esc(by[h.id].n)}, ${h.h} mm high" title="${esc(by[h.id].n)}" style="height:${(h.h/LINE()).toFixed(3)}cqw;width:${(h.h*h.r/LINE()).toFixed(3)}cqw"><span class="mm">${Math.round(h.h)}</span><img src="img/h-${h.id}.webp" alt=""></button>`).join('');
-function LINE(){return 11.2}
+const T={candle:'mra-004',glassware:'6-oz-tumblers-crystal',cosmetic:'perfume-bottles-50-ml-cgs',spirit:'750-ml-nordic',stock:'hy750-10',tableware:'cg-2003',perfume:'n1064'};
+$('#wall').insertAdjacentHTML('beforeend',C.map(([k,t])=>`<a class="tile" href="#${k}"><img src="${pic(by[T[k]]).match(/src="([^"]+)/)[1]}" alt=""><span><b>${t}</b>${P.filter(p=>p.c===k).length} pieces</span></a>`).join(''));
 function draw(){
  if(shared&&!cat&&!$('#q').value.trim()&&!$('#cap').value){document.body.classList.add('ls');$('#main').innerHTML=shareView();return}
  document.body.classList.remove('ls');
@@ -157,18 +160,21 @@ function draw(){
  const on=q||cap;let out='',tot=0;
  for(const [k,t,d] of C){ if(cat&&cat!==k)continue;
   const m=P.filter(p=>p.c===k&&hit(p));if(!m.length)continue;tot+=m.length;
-  const full=cat||on;out+=head(k,t,d,m.length,on);
+  const full=cat||on;out+=head(k,t,d,m.length,on,full?'':more(k,t,1,m.length));
   if(full){const s=[...new Set(m.map(p=>p.s))];out+=s.map(x=>{const a=m.filter(p=>p.s===x);return (s.length>1?`<h3 class="sub">${x}, ${a.length}</h3>`:'')+`<div class="grid">${a.map(card).join('')}</div>`}).join('')}
-  else out+=`<div class="grid">${pick(m,k).map(card).join('')}</div>`+more(k,t,m.length>12,m.length);
+  else out+=`<div class="four">${pick(m).map(card).join('')}</div>`;
   out+='</section>'}
  $('#main').innerHTML=out||`<div class="none"><b>Nothing matches that search</b><p>Try the code without its prefix, a shorter name, or another capacity. You can also email sales@maaricha.com with the size you need.</p><button class="b" id="clr" style="margin-top:16px">Clear search</button></div>`;
  document.querySelectorAll('#cats a').forEach(a=>a.hash.slice(1)===(cat||'all')?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 }
 let shared=(new URLSearchParams(location.search).get('list')||'').split(',').filter(i=>by[i]);if(!shared.length)shared=null;
 const shareView=()=>`<section class="sec"><div class="sh"><div><h2>Enquiry list, ${shared.length} ${shared.length>1?'pieces':'piece'}</h2><p>Select a picture to open its full details.</p></div><div class="act"><button class="b" id="addall">Add these to my list</button><button class="b" id="browse">Browse the full catalogue</button></div></div><div class="sl">${shared.map((i,k)=>{const p=by[i];return `<article><button data-p="${i}">${pic(p,1)}</button><div><b>${k+1}. ${esc(p.n)}</b><p>${esc(p.s)}</p><dl>${[...p.sp,...(p.m?[['MOQ',MOQ]]:[])].map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('')}</dl><a href="#${i}">${BASE.slice(8)}#${i}</a></div></article>`}).join('')}</div></section>`;
-function pick(m,k){const s=[...new Set(m.map(p=>p.s))],n=Math.ceil(12/s.length);return s.flatMap(x=>m.filter(p=>p.s===x&&p.x).slice(0,n)).slice(0,12)}
-const head=(k,t,d,n,on)=>`<section class="sec"><div class="sh"><div><h2>${t}</h2><p>${on?n+(n===1?' match':' matches'):d}</p></div></div>`;
-const more=(k,t,y,n)=>y?`<a class="b more" href="#${k}">See all ${n} in ${k==='tableware'?'China glassware':t.toLowerCase()}</a>`:'';
+function pick(m){const g=m.filter(p=>p.c==='perfume'||hd(p)),s=[...new Set(g.map(p=>p.s))],q=s.map(x=>g.filter(p=>p.s===x)),o=[];
+ if(q.length===1){const st=Math.max(1,Math.floor(g.length/4));for(let i=0;i<4&&i*st<g.length;i++)o.push(g[i*st])}
+ else for(let r=0;o.length<4&&r<9;r++)for(const a of q){const p=a[r*4+2]||a[r];if(p&&!o.includes(p)&&o.length<4)o.push(p)}
+ return o}
+const head=(k,t,d,n,on,btn='')=>`<section class="sec"><div class="sh"><div><h2>${t}</h2><p>${on?n+(n===1?' match':' matches'):d}</p></div>${btn}</div>`;
+const more=(k,t,y,n)=>y?`<a class="b more" href="#${k}" aria-label="See all ${n} in ${t}">See all ${n}</a>`:'';
 let seq=[];
 function openP(id,push=1){const p=by[id];if(!p)return;const d=$('#pd');if(!d.open)seq=[...document.querySelectorAll('#main [data-p]')].map(b=>b.dataset.p);
  if(!seq.includes(id))seq=P.filter(x=>x.c===p.c).map(x=>x.id);
